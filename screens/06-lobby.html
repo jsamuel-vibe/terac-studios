@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terac · Your call</title>
+<link rel="stylesheet" href="terac.css">
+<style>
+.stage{min-height:100%;display:grid;grid-template-columns:440px 560px;gap:80px;justify-content:center;align-items:center;padding:120px 0 96px}
+.qs{margin-top:28px;border-top:1px solid var(--n200)}
+.qs div{display:grid;grid-template-columns:36px 1fr;padding:16px 0;border-bottom:1px solid var(--n200);font-size:16px;line-height:1.45}
+.qs .n{font-size:14px;color:var(--n400);font-variant-numeric:tabular-nums;padding-top:1px}
+.go{display:flex;justify-content:space-between;align-items:center;margin-top:32px}
+.fine{font-size:14px;line-height:1.5;color:var(--n400);margin-top:24px}
+.fine a{color:var(--n700);text-decoration:underline}
+
+.cam{background:var(--n50);border:1px solid var(--n200);border-radius:12px;padding:12px}
+.vid{position:relative;aspect-ratio:16/10;border-radius:8px;background:var(--n900);overflow:hidden}
+.vid .av{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:var(--n700);color:var(--n0);display:grid;place-items:center;font-size:22px;font-weight:600}
+.vid .tag{position:absolute;left:12px;bottom:12px;height:28px;padding:0 12px;border-radius:999px;background:rgba(15,15,14,.6);color:var(--n0);font-size:14px;line-height:28px}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 4px 4px}
+.bar button{width:44px;height:44px;border-radius:50%;background:var(--n0);border:1px solid var(--n200);display:grid;place-items:center;color:var(--n900)}
+.bar button.off{background:var(--n900);border-color:var(--n900);color:var(--n0)}
+.bar .with{margin-left:auto;font-size:14px;color:var(--n700);display:flex;align-items:center;gap:8px}
+.bar .mk{width:18px;height:20px;overflow:hidden}
+.bar .mk img{height:20px;width:auto;display:block}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-top:1px solid var(--n200)}
+.checks div{display:flex;align-items:center;gap:8px;padding:14px 4px 4px;font-size:14px;color:var(--n700)}
+.checks svg{color:var(--n900);flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="mic" viewBox="0 0 24 24"><path d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zM6 11a6 6 0 0012 0M12 17v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 11l6-3v8l-6-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="ck" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ar" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="sheet">
+  <div class="stage">
+    <div>
+      <div class="lab">Your screening · about 10 min</div>
+      <h1 class="h" style="margin-top:12px">We read your profile. Here's what we'll talk about.</h1>
+      <p class="sub">No trick questions. Just your work, in your own words.</p>
+      <div class="qs">
+        <div><span class="n">01</span><span>The payments dashboard you led at Lumen Labs</span></div>
+        <div><span class="n">02</span><span>How you set up the design system</span></div>
+        <div><span class="n">03</span><span>The kind of work you want more of</span></div>
+      </div>
+      <div class="go">
+        <a class="back" href="05-why-screening.html">Back</a>
+        <button class="btn" type="button">Start the call<svg width="16" height="16"><use href="#ar"/></svg></button>
+      </div>
+      <p class="fine">We record the call to verify your skills. Only Terac and clients you apply to can see it. <a href="#">Privacy</a></p>
+    </div>
+
+    <div class="cam">
+      <div class="vid">
+        <div class="av">RM</div>
+        <span class="tag">Camera is off</span>
+      </div>
+      <div class="bar">
+        <button type="button" aria-label="Mute microphone"><svg width="20" height="20"><use href="#mic"/></svg></button>
+        <button type="button" class="off" aria-label="Turn camera on" id="camb"><svg width="20" height="20"><use href="#cam"/></svg></button>
+        <span class="with"><span class="mk"><img src="logo.svg" alt=""></span>Terac interviewer is ready</span>
+      </div>
+      <div class="checks">
+        <div><svg width="16" height="16"><use href="#ck"/></svg>Camera works</div>
+        <div><svg width="16" height="16"><use href="#ck"/></svg>Mic works</div>
+        <div><svg width="16" height="16"><use href="#ck"/></svg>Good connection</div>
+      </div>
+    </div>
+  </div>
+</div>
+<a class="logo" href="#"><img src="logo.svg" alt="Terac"></a>
+<div class="prog" data-step="4"></div>
+<script src="steps.js"></script>
+<div class="handle"></div>
+<script>
+const b=document.getElementById('camb'),tag=document.querySelector('.tag');
+b.onclick=()=>{const off=b.classList.toggle('off');tag.textContent=off?'Camera is off':'Camera on';b.setAttribute('aria-label',off?'Turn camera on':'Turn camera off')};
+</script>
+</body>
+</html>

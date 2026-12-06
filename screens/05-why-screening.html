@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terac · Screening</title>
+<link rel="stylesheet" href="terac.css">
+<style>
+.v{display:none}
+body[data-v="a"] .va,body[data-v="b"] .vb,body[data-v="c"] .vc{display:flex}
+.page{position:absolute;inset:0;align-items:center;justify-content:center;padding:96px 0 64px}
+.acts{display:flex;align-items:center;gap:16px;margin-top:40px}
+.ck{color:var(--n900);flex:none}
+
+/* A: before / after card */
+.va{gap:96px}
+.va .txt{width:440px}
+.va .h{margin-top:12px}
+
+.pair{display:flex;align-items:center;gap:20px}
+.card{width:248px;border:1px solid var(--n200);border-radius:12px;background:var(--n0);overflow:hidden}
+.card.dim{background:var(--n50)}
+.card.dim .mid,.card.dim .stats{opacity:.55}
+.card .top{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--n200)}
+.card .mid{padding:20px 16px 16px;text-align:center}
+.card .av{width:72px;height:72px;border-radius:50%;background:var(--n200);margin:0 auto;display:grid;place-items:center;font-size:22px;font-weight:600;color:var(--n700)}
+.card .nm{font-size:16px;font-weight:600;margin-top:12px}
+.card .rl{font-size:14px;color:var(--n400)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--n200);border-radius:8px;margin:16px 16px 0}
+.stats div{padding:8px 4px;text-align:center;border-right:1px solid var(--n200)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:14px;font-weight:600}
+.stats span{font-size:12px;font-weight:500;color:var(--n400)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;margin:16px auto 16px}
+.badge.no{border:1px solid var(--n200);color:var(--n400)}
+.badge.yes{background:var(--b50);color:var(--b600)}
+.bw{text-align:center}
+.arrow{color:var(--n400)}
+
+/* B: three step cards */
+.vb{flex-direction:column;align-items:center}
+.vb .head{text-align:center;max-width:760px}
+.vb .display{margin-top:20px}
+.steps{display:grid;grid-template-columns:repeat(3,280px);gap:16px;margin-top:56px}
+.step{border:1px solid var(--n200);border-radius:12px;background:var(--n50);padding:24px;min-height:220px;display:flex;flex-direction:column}
+.step .num{font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.015em;color:var(--n400)}
+.step .t{font-size:16px;font-weight:600;margin-top:auto}
+.step .d{font-size:14px;line-height:1.5;color:var(--n700);margin-top:4px}
+.step.main{background:var(--n900);border-color:var(--n900);color:var(--n0)}
+.step.main .num{color:var(--n0)}
+.step.main .d{color:var(--n200)}
+.step .pill{align-self:flex-start;margin-top:12px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--n700);font-size:14px;line-height:26px;color:var(--n200)}
+.whyrow{display:flex;gap:32px;margin-top:32px;font-size:14px;color:var(--n700)}
+.whyrow span{display:flex;align-items:center;gap:8px}
+
+/* C: big number */
+.vc{gap:96px;align-items:center}
+.vc .big{width:520px}
+.vc .huge{font-size:104px;line-height:1.06;font-weight:600;letter-spacing:-.03em}
+.vc .lead{margin-top:16px;max-width:440px}
+.vc .side{width:500px;border-left:1px solid var(--n200);padding-left:56px}
+.vc .h{margin-top:12px}
+.rows{margin-top:24px;border-top:1px solid var(--n200)}
+.rows div{padding:16px 0;border-bottom:1px solid var(--n200)}
+.rows b{display:block;font-weight:600;font-size:16px}
+.rows span{font-size:14px;line-height:1.5;color:var(--n700)}
+
+/* Later sheet */
+.scrim{position:fixed;inset:8px;border-radius:12px;background:rgba(15,15,14,.4);opacity:0;pointer-events:none;transition:opacity .24s;z-index:20}
+.bs{position:fixed;left:50%;bottom:8px;width:560px;transform:translate(-50%,110%);background:var(--n0);border-radius:12px 12px 0 0;padding:32px 40px 40px;transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:21}
+body.sheet-open .scrim{opacity:1;pointer-events:auto}
+body.sheet-open .bs{transform:translate(-50%,0)}
+.bs .grab{width:40px;height:5px;border-radius:3px;background:var(--n200);margin:0 auto 24px}
+.bs .row{display:flex;justify-content:space-between;align-items:center;margin-top:32px}
+</style>
+</head>
+<body data-v="a">
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="ck" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ar" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="sheet">
+
+  <!-- A: what changes for you -->
+  <div class="page v va">
+    <div class="txt">
+      <div class="status">One last step</div>
+      <h1 class="h">A short call, so we know what to send you.</h1>
+      <p class="sub">Ten minutes with Terac's AI interviewer about your work. You do it once, and clients can find you.</p>
+      <div class="acts"><a class="btn" href="06-lobby.html">Set up my call<svg width="16" height="16"><use href="#ar"/></svg></a><button class="back later" type="button">Later</button></div>
+    </div>
+    <div class="pair">
+      <div class="card dim">
+        <div class="top"><span class="lab">Today</span><span class="lab">Hidden</span></div>
+        <div class="mid"><div class="av">RM</div><div class="nm">Riya Menon</div><div class="rl">Product designer</div></div>
+        <div class="stats"><div><b>$90</b><span>Rate</span></div><div><b>6 yrs</b><span>Exp.</span></div><div><b>0</b><span>Matches</span></div></div>
+        <div class="bw"><span class="badge no">Not verified</span></div>
+      </div>
+      <svg class="arrow" width="20" height="20"><use href="#ar"/></svg>
+      <div class="card">
+        <div class="top"><span class="lab">After your call</span><span class="lab">Visible</span></div>
+        <div class="mid"><div class="av">RM</div><div class="nm">Riya Menon</div><div class="rl">Product designer</div></div>
+        <div class="stats"><div><b>$90</b><span>Rate</span></div><div><b>6 yrs</b><span>Exp.</span></div><div><b>14</b><span>Matches</span></div></div>
+        <div class="bw"><span class="badge yes"><svg width="14" height="14"><use href="#ck"/></svg>Verified</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<a class="logo" href="#"><img src="logo.svg" alt="Terac"></a>
+<div class="prog" data-step="4"></div>
+<script src="steps.js"></script>
+<div class="handle"></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="bs" role="dialog" aria-modal="true" aria-labelledby="bsh">
+  <div class="grab"></div>
+  <h2 class="h" id="bsh">Do it later?</h2>
+  <p class="sub">You can start anytime from Home. Until then, clients can't see your profile and we can't match you to work.</p>
+  <div class="row">
+    <a class="back" href="#">Go to Home</a>
+    <a class="btn" href="06-lobby.html">Set up my call</a>
+  </div>
+</div>
+<script>
+const v=(location.hash.match(/v=(\w)/)||[])[1];if(v)document.body.dataset.v=v;
+const open=()=>document.body.classList.add('sheet-open'),close=()=>document.body.classList.remove('sheet-open');
+document.querySelectorAll('.later').forEach(b=>b.onclick=open);
+document.getElementById('scrim').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+if(location.hash.includes('later'))open();
+</script>
+</body>
+</html>

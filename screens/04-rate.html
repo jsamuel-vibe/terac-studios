@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terac · Your rate</title>
+<link rel="stylesheet" href="terac.css">
+<style>
+.col{padding-top:216px}
+.rate{display:block;position:relative;width:240px;margin-top:32px}
+.rate .in{padding:0 88px 0 32px;font-size:22px;height:56px;font-variant-numeric:tabular-nums}
+.rate .cur,.rate .per{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none}
+.rate .cur{left:16px;font-size:22px;color:var(--n400)}
+.rate .per{right:16px;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--n400)}
+.chips{display:flex;gap:8px;margin-top:8px}
+.chips button{height:44px;min-width:64px;padding:0 16px;border-radius:999px;background:var(--n50);border:1px solid var(--n200);font-size:14px;font-weight:500;color:var(--n900);font-variant-numeric:tabular-nums;transition:background .2s,color .2s,border-color .2s}
+.chips button:hover{border-color:var(--n400)}
+.chips button[aria-pressed="true"]{background:var(--n900);border-color:var(--n900);color:var(--n0)}
+.avail{margin-top:40px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="col">
+    <h1 class="h">Your minimum hourly rate</h1>
+    <p class="sub">We won't send you work that pays less than this. You can change it anytime in settings.</p>
+
+    <label class="rate">
+      <span class="cur">$</span>
+      <input class="in" inputmode="numeric" placeholder="0" aria-label="Minimum hourly rate in US dollars">
+      <span class="per">Per hour</span>
+    </label>
+    <p class="help">Paid in USD. Most product designers here set $60 to $120.</p>
+
+    <div class="avail">
+      <div class="lab">Hours a week</div>
+      <div class="chips" role="group" aria-label="Hours a week">
+        <button type="button" aria-pressed="false">2 h</button>
+        <button type="button" aria-pressed="false">5 h</button>
+        <button type="button" aria-pressed="true">10 h</button>
+        <button type="button" aria-pressed="false">20 h</button>
+        <button type="button" aria-pressed="false">40+ h</button>
+      </div>
+      <p class="help">Roughly how much time you could give to projects. A guess is fine.</p>
+    </div>
+
+    <div class="actions">
+      <a class="back" href="03-build-profile.html">Back</a>
+      <a class="btn" href="05-why-screening.html">Continue
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</div>
+<a class="logo" href="#"><img src="logo.svg" alt="Terac"></a>
+<div class="prog" data-step="3"></div>
+<script src="steps.js"></script>
+<a class="skip" href="#">Skip<svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="handle"></div>
+<script>
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+});
+const r=document.querySelector('.rate input');
+r.addEventListener('input',()=>{r.value=r.value.replace(/[^\d]/g,'').slice(0,4)});
+</script>
+</body>
+</html>
