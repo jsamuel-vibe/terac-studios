@@ -153,7 +153,7 @@ body.why .panel{transform:none}
       <h2 class="h3">Why the Opportunities page didn't work for me</h2>
       <div class="probs">
         <div><div class="lab">Wrong jobs first</div><p class="body">Jobs were sorted by pay, so I saw policy and accounting jobs before anything for a designer.</p></div>
-        <div><div class="lab">Hard to scan</div><p class="body">Titles were cut off and every description opened with the same line, so I had to open each job to learn anything.</p></div>
+        <div><div class="lab">Hard to scan</div><p class="body">Titles were cut off, and most descriptions opened with "We are running a paid project", so I had to open each job to learn anything.</p></div>
         <div><div class="lab">No screening reminder</div><p class="body">The Skip popup explained screening once. After that, this page never brought it up, even though it decides which jobs I get.</p></div>
         <div><div class="lab">Popups in the way</div><p class="body">A refer-a-friend intro covered the jobs, then a survey popped up, before I'd looked at a single one.</p></div>
       </div>
@@ -260,16 +260,16 @@ const S=[
   did:'Before, a grid of jobs sorted by pay, with titles cut off. Now Best fit is the default, each job is a wide card with the full title, and one line says why it fits you. The right side shows what\'s left on your profile.',
   before:T,beforeAlt:TA,after:'../app-home/a-feed.html',
   why:[['What was wrong','Sorting by pay put policy and accounting jobs in front of a designer. Three narrow columns cut titles off.'],
-       ['What I changed','One wide column, Best fit by default, a "why you" line on each card, and pages instead of endless scroll. The rail shows profile progress as a ring, with what\'s left and why each step matters.'],
+       ['What I changed','One wide column, Best fit by default, a "why you" line on each card, and pages, so the list has a clear end. The rail shows profile progress as a ring, with what\'s left and why each step matters.'],
        ['Why show an incomplete profile','If you skip screening, your profile shows as not done yet, with every step left in one list. Unfinished tasks tend to stay on your mind until you finish them (the Zeigarnik effect), so it quietly pulls you back to screening. Seeing the whole list also means you know exactly what\'s left, so finishing feels doable instead of open-ended.'],
        ['Why remind people about screening','Terac did explain screening before the call and again in the Skip popup, but by then I was tired and had already decided. Opportunities knew I\'d skipped and never brought it up again. So the reminder sits where people look for jobs, with one short line on why, since most people won\'t read a long explanation.'],
        ['What Terac\'s Home already does','Terac\'s own Home does have a "Finish setting up" list, and the call is in it: "Have a 10-minute onboarding conversation". But it\'s one of three items, next to verifying your identity and connecting a calendar, so it reads as optional. It also isn\'t on Opportunities, where I landed after skipping. In my version the call is the one next step, with one blue button, on the page where people look for jobs.'],
-       ['Why pages, not endless scroll','With pages you can see how much there is and come back to where you were. An endless list never ends, so it\'s easy to lose your place.'],
+       ['Why pages','Terac\'s Home says "See all 12" today, but that list will grow. With pages you can see how much there is and come back to where you were, instead of scrolling a list that never ends.'],
        ['What I threw away',['A list with the job always open on the right. Fast, but further from what Terac has today','Skill tags on cards. Terac doesn\'t use them, and one plain reason says more','Promo banners. That\'s the intro modal problem again']]]},
  {n:'05',step:'Job sheet',title:'A job sheet that says why it fits you',
   did:'Terac already opens a job in a sheet over the list, so I kept that. What changed is what\'s inside: pay, type and Remote up top, then why it fits you, what you\'ll do and how it works, with Apply pinned at the bottom.',
   before:TJ,beforeAlt:TJA,after:'../app-home/a-feed.html#job',
-  why:[['What was wrong','Every description started with "We are running a paid project", so you had to open each job to learn anything. Then the sheet was long: what they\'re researching, how it works, what you\'ll do, who should apply, contract and payment terms, a refer box and a video. Nothing said whether the job fit you.'],
+  why:[['What was wrong','Most descriptions started with "We are running a paid project", so you had to open each job to learn anything. Then the sheet was long: what they\'re researching, how it works, what you\'ll do, who should apply, contract and payment terms, a refer box and a video. Nothing said whether the job fit you.'],
        ['What I changed','Pay, type and Remote up top, which Terac already shows. I left out hours and length. Terac doesn\'t show them as fields, and the posting I checked only mentions them inside the bullets. "Why this fits you" with reasons from your profile. Three steps for how it works. Apply and Save stay visible while you read.'],
        ['What I kept','The sheet itself. Terac and Upwork both open a job over the list from the right, so closing it puts you back exactly where you were. That already works, so I left it alone.'],
        ['What I threw away',['A full-width sheet with a side panel. Good for long jobs, too heavy for these']]]},
