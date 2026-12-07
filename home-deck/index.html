@@ -165,6 +165,7 @@ body.why .panel{transform:none}
     <div class="c">
       <div class="lab">03 · How I approached it</div>
       <h2 class="h3">Familiar job-board patterns, shaped around what Terac needs</h2>
+      <p class="body" style="max-width:760px;margin-top:12px">Lots of experts already find paid work on Upwork, so I kept the patterns they'd recognise there: a profile ring, and a job that slides in over the list. If something works like the sites people already use, there's less to learn (Jakob's law). I didn't copy the layout. I looked at why Upwork does each thing, then changed it for Terac, where screening decides what you're sent.</p>
       <div class="prin">
         <div><div class="h3">Fit first</div><p class="body">Best fit is the default tab. Each job says why it fits you in one line.</p></div>
         <div><div class="h3">Say why</div><p class="body">If you skipped screening, your profile shows as unfinished, with every step left and what each is for.</p></div>
@@ -256,24 +257,28 @@ const S=[
   why:[['What was wrong','Sorting by pay put policy and accounting jobs in front of a designer. Three narrow columns cut titles off.'],
        ['What I changed','One wide column, Best fit by default, a "why you" line on each card, and pages instead of endless scroll. The rail shows profile progress as a ring, with what\'s left and why each step matters.'],
        ['Why show an incomplete profile','If you skip screening, your profile shows as not done yet, with every step left in one list. Unfinished tasks tend to stay on your mind until you finish them (the Zeigarnik effect), so it quietly pulls you back to screening. Seeing the whole list also means you know exactly what\'s left, so finishing feels doable instead of open-ended.'],
+       ['Why remind people about screening','Terac knew I\'d skipped screening, but Opportunities never brought it up or said why it matters. Only once someone told me what screening was for did it make sense. So the reminder sits where people look for jobs, with one short line on why, since most people won\'t read a long explanation.'],
+       ['Why pages, not endless scroll','With pages you can see how much there is and come back to where you were. An endless list never ends, so it\'s easy to lose your place.'],
        ['What I threw away',['A list with the job always open on the right. Fast, but further from what Terac has today','Skill tags on cards. Terac doesn\'t use them, and one plain reason says more','Promo banners. That\'s the intro modal problem again']]]},
  {n:'05',step:'Job sheet',title:'Open a job without losing your place',
   did:'Click a job and it slides in from the right over the list. It says why it fits you, what you\'ll do and how it works, with Apply pinned at the bottom.',
   before:T,beforeAlt:TA,after:'../app-home/a-feed.html#job',
   why:[['What was wrong','Every description started with "We are running a paid project". You had to open each job to learn anything.'],
        ['What I changed','Pay, time and length up top. "Why this fits you" with reasons from your profile. Three steps for how it works. Apply and Save stay visible while you read.'],
+       ['Why a sheet, not a new page','Upwork opens a job in a sheet that slides over the list from the right, so experts already know it. Closing it puts you back exactly where you were, so you can check a few jobs quickly.'],
        ['What I threw away',['A full-width sheet with a side panel. Good for long jobs, too heavy for these']]]},
  {n:'06',step:'Referrals',title:'Jobs that don\'t fit you, for people you know',
   did:'Jobs outside your field aren\'t hidden. They move to a "For people you know" tab, with what you\'d earn by referring someone. Each job sheet also has a "Refer them" line under Apply.',
   before:T,beforeAlt:TA,after:'../app-home/a-feed.html#people',
   why:[['What was wrong','Referrals showed up as an intro modal before I\'d seen a job, and as small "Refer" links on jobs I\'d never do.'],
-       ['What I changed','Their own tab, so Home stays about you. The numbers are Terac\'s own: 20% of what they earn, up to $1,000 per person.'],
+       ['What I changed','Their own tab, because referring isn\'t what most people come to Home for, so Home stays about you. The numbers are Terac\'s own: 20% of what they earn, up to $1,000 per person.'],
        ['What I threw away',['A section at the bottom of the feed. Easy to miss, and it made the page endless']]]},
  {n:'07',step:'On a phone',title:'The profile nudge becomes a bar you can put away',
   did:'On a phone the sidebar moves behind a menu button. The list starts right under the greeting, and a bar at the bottom shows how ready your profile is and the one next step. Close it and it shrinks to a small chip.',
   before:T,beforeAlt:TA,after:'../app-home/a-feed.html',phone:true,
   why:[['What was wrong','A tab bar used the best spot on the screen for navigation people rarely need.'],
        ['What I changed','A floating bar for the interview, the one step that changes what you\'re sent. Closing it keeps a "50% ready" chip, so the way back is never lost. It hides while a job is open.'],
+       ['Why a bar you can close','Upwork\'s phone app fills the bottom of the screen with options people rarely use. I used that spot to nudge people to finish their profile, with a close button so it never gets in the way.'],
        ['What I threw away',['A bottom tab bar','The full profile card above the list. It pushed the first job off the screen']]]}
 ];
 document.getElementById('storyImg').src=T;
